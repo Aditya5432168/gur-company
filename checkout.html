@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Checkout - The Gur Company</title>
+    <link rel="stylesheet" href="css/checkout.css">
+</head>
+<body>
+    <header class="checkout-header">
+        <a class="checkout-brand" href="index.html">
+            <img src="image/The Gur Company Round Sticker Transparent 2.svg" alt="The Gur Company home">
+        </a>
+        <span class="secure-label">Secure checkout</span>
+        <a class="back-to-cart" href="cart.html">Back to cart</a>
+    </header>
+
+    <main class="checkout-main">
+        <div class="checkout-intro">
+            <p class="checkout-eyebrow">THE GUR COMPANY</p>
+            <h1>Checkout</h1>
+            <p>Enter your delivery details and choose how you would like to pay.</p>
+        </div>
+
+        <p id="checkoutStatus" class="checkout-status" role="status" aria-live="polite"></p>
+
+        <div id="checkoutEmpty" class="checkout-panel checkout-empty" hidden>
+            <h2>Your cart is empty</h2>
+            <p>Add a product before proceeding to checkout.</p>
+            <a class="primary-button" href="our collection.html">Shop the collection</a>
+        </div>
+
+        <div class="checkout-grid">
+            <form id="checkoutForm" class="checkout-form" hidden>
+                <section class="checkout-panel">
+                    <h2>Delivery details</h2>
+                    <div class="form-grid">
+                        <div class="form-field full-width">
+                            <label for="customerName">Full name</label>
+                            <input id="customerName" name="customer_name" autocomplete="name" maxlength="120" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="email">Email address</label>
+                            <input id="email" name="email" type="email" autocomplete="email" maxlength="255" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="phone">Phone number</label>
+                            <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"
+                                pattern="[0-9+() \x2D]{8,24}" maxlength="24" required>
+                        </div>
+                        <div class="form-field full-width">
+                            <label for="address">Delivery address</label>
+                            <textarea id="address" name="address" autocomplete="street-address" maxlength="500" required></textarea>
+                        </div>
+                        <div class="form-field">
+                            <label for="city">City</label>
+                            <input id="city" name="city" autocomplete="address-level2" maxlength="120" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="state">State</label>
+                            <input id="state" name="state" autocomplete="address-level1" maxlength="120" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="postalCode">PIN code</label>
+                            <input id="postalCode" name="postal_code" autocomplete="postal-code" inputmode="numeric"
+                                maxlength="20" required>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="checkout-panel payment-panel">
+                    <h2>Payment method</h2>
+                    <label class="payment-option">
+                        <input type="radio" name="payment_method" value="cod" checked>
+                        <span>
+                            <strong>Cash on Delivery</strong>
+                            <small>Pay when your order arrives.</small>
+                        </span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment_method" value="stripe">
+                        <span>
+                            <strong>Pay online with Stripe</strong>
+                            <small>Continue to Stripe's secure checkout to complete payment.</small>
+                        </span>
+                    </label>
+                </section>
+
+                <button id="placeOrderButton" class="primary-button place-order-button" type="submit">
+                    Place COD order
+                </button>
+            </form>
+
+            <aside id="checkoutSummary" class="checkout-panel checkout-summary" hidden>
+                <h2>Order summary</h2>
+                <div id="checkoutItems" class="checkout-items"></div>
+                <div class="checkout-total">
+                    <span>Subtotal</span>
+                    <strong id="checkoutSubtotal">₹0.00</strong>
+                </div>
+                <p class="summary-note">The server verifies product prices before saving your order.</p>
+            </aside>
+        </div>
+    </main>
+
+    <script src="js/cart-store.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+</html>

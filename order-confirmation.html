@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Order status - The Gur Company</title>
+    <link rel="stylesheet" href="css/checkout.css">
+</head>
+<body>
+    <header class="checkout-header">
+        <a class="checkout-brand" href="index.html">
+            <img src="image/The Gur Company Round Sticker Transparent 2.svg" alt="The Gur Company home">
+        </a>
+        <span class="secure-label">Order status</span>
+        <a class="back-to-cart" href="our collection.html">Continue shopping</a>
+    </header>
+    <main class="checkout-main">
+        <section class="checkout-panel confirmation-panel">
+            <p class="checkout-eyebrow">THE GUR COMPANY</p>
+            <h1 id="confirmationTitle">Checking your order...</h1>
+            <p id="orderReference" class="order-reference" hidden></p>
+            <p id="paymentResult" class="payment-result" role="status" aria-live="polite"></p>
+            <a class="primary-button" href="our collection.html">Continue shopping</a>
+        </section>
+    </main>
+    <script src="js/cart-store.js"></script>
+    <script src="js/order-confirmation.js"></script>
+</body>
+</html>
