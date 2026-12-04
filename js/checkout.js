@@ -1,5 +1,5 @@
 (function () {
-    const apiBase = "http://127.0.0.1:8000/api";
+    const apiBase = window.GurApi.baseUrl;
     const form = document.getElementById("checkoutForm");
     const checkoutSummary = document.getElementById("checkoutSummary");
     const checkoutEmpty = document.getElementById("checkoutEmpty");

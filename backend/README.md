@@ -103,3 +103,34 @@ php artisan test
 ```
 
 The public API only lists active products. Admin pages require the seeded login; image uploads are saved to Laravel's public storage and are limited to 2 MB.
+
+## 7. Deploy on EthioDeploy
+
+The storefront is plain HTML at the repository root, while Laravel is inside `backend`. Keep the existing storefront service as-is and add Laravel as a second **Web service** in the same EthioDeploy project. EthioDeploy requires the Pro or Business plan for additional services.
+
+1. In the project's **Services** tab, add a Web service named `api` and set its **Root Directory** to `backend`. Its public URL will be `https://gur-company-api.ethiodeploy.app`.
+2. Add a managed MySQL addon to the project. Set `DB_CONNECTION=mysql`; Laravel's MySQL config accepts EthioDeploy's `DATABASE_URL` automatically.
+3. Add these environment variables to the Laravel service:
+
+   ```dotenv
+   APP_ENV=production
+   APP_DEBUG=false
+   APP_URL=https://<laravel-service-host>
+   DB_CONNECTION=mysql
+   STOREFRONT_URL=https://gur-company.ethiodeploy.app
+   ADMIN_EMAIL=<private-admin-email>
+   ADMIN_PASSWORD=<private-password-at-least-12-characters>
+   ```
+
+   Replace the storefront URL with the exact public origin of the existing site. Keep passwords and Stripe keys in EthioDeploy's encrypted environment settings, not in source files.
+4. Set the Laravel service's Start Command to:
+
+   ```sh
+   php artisan migrate --force && ethiodeploy-start
+   ```
+
+   EthioDeploy generates and retains `APP_KEY` if it is not already set. Add `STRIPE_SECRET` and `STRIPE_WEBHOOK_SECRET` only when enabling Stripe.
+5. The root `js/api-config.js` is configured for the `api` service URL above. If you name the service differently, update `window.GUR_API_ORIGIN` there and push the storefront change.
+6. Verify that `https://gur-company-api.ethiodeploy.app/api/products` returns JSON. Product records must exist in the managed MySQL database; the existing local database is not copied automatically.
+
+The API clients append `/api` themselves. Do not include `/api` in `GUR_API_ORIGIN`.

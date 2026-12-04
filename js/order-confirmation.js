@@ -1,5 +1,5 @@
 (function () {
-    const apiBase = "http://127.0.0.1:8000/api";
+    const apiBase = window.GurApi.baseUrl;
     const title = document.getElementById("confirmationTitle");
     const reference = document.getElementById("orderReference");
     const result = document.getElementById("paymentResult");

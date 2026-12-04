@@ -98,8 +98,9 @@
                 <p id="productCatalogStatus" role="status" aria-live="polite">Loading products...</p>
                 <div class="mas row align-item-center" id="productCatalog"></div>
                 <script src="js/cart-store.js"></script>
+                <script src="js/api-config.js"></script>
                 <script>
-                    const productsApiUrl = "http://127.0.0.1:8000/api/products";
+                    const productsApiUrl = `${window.GurApi.baseUrl}/products`;
                     const productCatalog = document.getElementById("productCatalog");
                     const productCatalogStatus = document.getElementById("productCatalogStatus");
 

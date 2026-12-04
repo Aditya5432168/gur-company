@@ -6,7 +6,7 @@
     const itemCount = document.getElementById("cartItemCount");
     const subtotal = document.getElementById("cartSubtotal");
     const clearCartButton = document.getElementById("clearCart");
-    const apiUrl = "http://127.0.0.1:8000/api/products";
+    const apiUrl = `${window.GurApi.baseUrl}/products`;
     const currency = new Intl.NumberFormat("en-IN", {
         style: "currency",
         currency: "INR",
