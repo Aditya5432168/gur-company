@@ -10,3 +10,4 @@ Route::post('/checkout/orders', [CheckoutController::class, 'store'])->middlewar
 Route::get('/checkout/orders/{orderNumber}', [CheckoutController::class, 'show']);
 Route::get('/checkout/stripe-sessions/{sessionId}', [CheckoutController::class, 'showStripeSession']);
 Route::post('/stripe/webhook', StripeWebhookController::class);
+
