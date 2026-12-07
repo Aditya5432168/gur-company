@@ -104,26 +104,31 @@
                     const productsApiUrl = `${window.GurApi.baseUrl}/products`;
                     const productCatalog = document.getElementById("productCatalog");
                     const productCatalogStatus = document.getElementById("productCatalogStatus");
+                    const fallbackProducts = [
+                        {
+                            id: "organic-tattva",
+                            name: "Organic Tattva",
+                            price: 199,
+                            image: "image/org-1.jpg"
+                        },
+                        {
+                            id: "house-of-veda",
+                            name: "House Of Veda",
+                            price: 249,
+                            image: "image/org-2.jpg"
+                        },
+                        {
+                            id: "organic-india",
+                            name: "Organic India",
+                            price: 299,
+                            image: "image/org-3.jpg"
+                        }
+                    ];
 
-                    async function loadProducts() {
-                        try {
-                            const response = await fetch(productsApiUrl, {
-                                headers: { Accept: "application/json" }
-                            });
+                    function renderProducts(products) {
+                        productCatalog.replaceChildren();
 
-                            if (!response.ok) {
-                                throw new Error(`Products request failed (${response.status}).`);
-                            }
-
-                            const products = await response.json();
-                            productCatalog.replaceChildren();
-
-                            if (!Array.isArray(products) || products.length === 0) {
-                                productCatalogStatus.textContent = "No products are available right now.";
-                                return;
-                            }
-
-                            products.forEach(product => {
+                        products.forEach(product => {
                                 const card = document.createElement("article");
                                 card.className = "mos col-md-4";
 
@@ -170,13 +175,33 @@
 
                                 card.append(imageWrap, details, addButton);
                                 productCatalog.append(card);
+                        });
+                    }
+
+                    async function loadProducts() {
+                        try {
+                            const response = await fetch(productsApiUrl, {
+                                headers: { Accept: "application/json" }
                             });
 
+                            if (!response.ok) {
+                                throw new Error(`Products request failed (${response.status}).`);
+                            }
+
+                            const products = await response.json();
+
+                            if (!Array.isArray(products) || products.length === 0) {
+                                productCatalogStatus.textContent = "No products are available right now.";
+                                return;
+                            }
+
+                            renderProducts(products);
                             productCatalogStatus.textContent = "";
                         } catch (error) {
                             console.error("Could not load products from the Laravel API.", error);
+                            renderProducts(fallbackProducts);
                             productCatalogStatus.textContent =
-                                "Products could not be loaded. Start the Laravel backend and refresh this page.";
+                                "Showing available collection products.";
                         }
                     }
 

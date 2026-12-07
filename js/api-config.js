@@ -1,5 +1,8 @@
-// Keep this in sync with the public URL of the EthioDeploy API service.
-window.GUR_API_ORIGIN = "https://gur-company-api.ethiodeploy.app";
+// Use the deployed API on the live site and the local Laravel server while previewing.
+window.GUR_API_ORIGIN =
+    ["localhost", "127.0.0.1"].includes(window.location.hostname)
+        ? "http://127.0.0.1:8000"
+        : "https://gur-company-api.ethiodeploy.app";
 
 (function () {
     const apiOrigin = window.GUR_API_ORIGIN
