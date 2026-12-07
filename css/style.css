@@ -1034,6 +1034,33 @@ button.ba-35 {
     padding: 10px;
 }
 
+button,
+.primary-button,
+.cart-primary-button,
+.cart-clear-button,
+.cart-remove-button,
+.cart-quantity-button {
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+button:not(:disabled):hover,
+button:not(:disabled):focus-visible,
+.primary-button:hover,
+.primary-button:focus-visible,
+.cart-primary-button:hover,
+.cart-primary-button:focus-visible,
+.cart-clear-button:hover,
+.cart-clear-button:focus-visible,
+.cart-remove-button:hover,
+.cart-remove-button:focus-visible,
+.cart-quantity-button:not(:disabled):hover,
+.cart-quantity-button:not(:disabled):focus-visible {
+    filter: brightness(0.92);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(82, 43, 20, 0.18);
+}
+
 
 .product-section {
     width: 100%;

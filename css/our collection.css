@@ -174,8 +174,21 @@ button.shop {
     line-height: 100%;
     letter-spacing: 0%;
     color: #AE683C;
-   background-color: #F2F2F2;
-   margin-top: 25px;
+    background-color: #F2F2F2;
+    margin-top: 25px;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+button.shop:hover,
+button.shop:focus-visible {
+    background-color: #FFF4DF;
+    color: #7C3C1A;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(82, 43, 20, 0.18);
+}
+button.shop:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 10px rgba(82, 43, 20, 0.14);
 }
 .hed {
     padding-right: 90px;
@@ -239,7 +252,20 @@ button.shope {
     letter-spacing: 0%;
     background-color: #AE683C;
     color: #F2F2F2;
-   margin-top: 20px;
+    margin-top: 20px;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+button.shope:hover,
+button.shope:focus-visible {
+    background-color: #7C3C1A;
+    color: #FFF4DF;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(82, 43, 20, 0.22);
+}
+button.shope:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 10px rgba(82, 43, 20, 0.18);
 }
 .da {
     margin-top: 25px;
@@ -337,6 +363,7 @@ button.shope {
     margin-top: 10px;
 }
 .ok a {
+    display: inline-block;
     font-family: Inter;
     font-weight: 500;
     font-size: 16px;
@@ -344,6 +371,14 @@ button.shope {
     letter-spacing: 0px;
     text-decoration: none;
     color: #fff;
+    transition: color 0.25s ease, transform 0.25s ease;
+}
+.ok a:hover,
+.ok a:focus-visible {
+    color: #FFF4DF;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transform: translateX(4px);
 }
 .yu {
     margin-top: 20px;
@@ -438,4 +473,16 @@ button.shope {
     background-color: #FFF4DF;
     background-repeat: no-repeat;
     padding: 10px;
+}
+
+button {
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+button:not(:disabled):hover,
+button:not(:disabled):focus-visible {
+    filter: brightness(0.92);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(82, 43, 20, 0.18);
 }
