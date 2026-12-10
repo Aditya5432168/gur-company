@@ -34,20 +34,26 @@
         checkoutSubtotal.textContent = currency.format(total);
     }
 
-    try {
-        const items = window.GurCart.getItems();
+    async function loadCheckout() {
+        try {
+            const items = await window.GurCart.getItems();
 
-        if (items.length === 0) {
-            checkoutEmpty.hidden = false;
-        } else {
-            form.hidden = false;
-            checkoutSummary.hidden = false;
-            renderSummary(items);
+            if (items.length === 0) {
+                checkoutEmpty.hidden = false;
+            } else {
+                form.hidden = false;
+                checkoutSummary.hidden = false;
+                renderSummary(items);
+            }
+        } catch (error) {
+            form.hidden = true;
+            checkoutSummary.hidden = true;
+            checkoutEmpty.hidden = true;
+            checkoutStatus.textContent = `${error.message} Return to your cart to try again.`;
         }
-    } catch (error) {
-        checkoutEmpty.hidden = false;
-        checkoutStatus.textContent = `${error.message} Return to your cart to clear it and try again.`;
     }
+
+    loadCheckout();
 
     if (new URLSearchParams(window.location.search).get("payment") === "cancelled") {
         checkoutStatus.textContent = "Stripe payment was cancelled. Your cart is still saved.";
@@ -67,7 +73,7 @@
         submitButton.disabled = true;
 
         try {
-            const items = window.GurCart.getItems();
+            const items = await window.GurCart.getItems();
 
             if (items.length === 0) {
                 throw new Error("Your cart is empty. Add a product before placing an order.");
@@ -80,15 +86,36 @@
                 quantity: item.quantity
             }));
 
-            const response = await fetch(`${apiBase}/checkout/orders`, {
-                method: "POST",
-                headers: {
-                    Accept: "application/json",
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(order)
-            });
-            const result = await response.json();
+            let response;
+
+            try {
+                response = await fetch(`${apiBase}/checkout/orders`, {
+                    method: "POST",
+                    headers: {
+                        Accept: "application/json",
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(order)
+                });
+            } catch (error) {
+                throw new Error("Could not reach checkout. Check the Laravel API and try again.");
+            }
+
+            const contentType = response.headers.get("content-type") || "";
+
+            if (!contentType.toLowerCase().includes("application/json")) {
+                throw new Error(
+                    `Checkout returned HTTP ${response.status} instead of JSON. Check that the Laravel API is available.`
+                );
+            }
+
+            let result;
+
+            try {
+                result = await response.json();
+            } catch (error) {
+                throw new Error("Checkout returned an invalid response. Please try again.");
+            }
 
             if (!response.ok) {
                 const validationMessage = result.errors
@@ -109,7 +136,7 @@
             }
 
             if (result.payment_method === "cod" && result.order_number) {
-                window.GurCart.clear();
+                await window.GurCart.clear();
                 window.location.assign(
                     `order-confirmation.html?order=${encodeURIComponent(result.order_number)}`
                 );

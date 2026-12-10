@@ -17,4 +17,13 @@ class ProductController extends Controller
 
         return response()->json($products);
     }
+
+    public function show(int $productId): JsonResponse
+    {
+        $product = Product::query()
+            ->where('is_active', true)
+            ->findOrFail($productId, ['id', 'name', 'description', 'price', 'image']);
+
+        return response()->json($product);
+    }
 }

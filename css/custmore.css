@@ -612,3 +612,33 @@ button:not(:disabled):focus-visible,
     box-shadow: 0 8px 18px rgba(82, 43, 20, 0.18);
 }
 
+.footer-area a {
+    transition: color 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
+}
+.footer-area .ok a {
+    display: inline-block;
+}
+.footer-area .ok a:hover,
+.footer-area .ok a:focus-visible {
+    color: #FFF4DF;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transform: translateX(4px);
+}
+.footer-area .ima img,
+.footer-area .ui span,
+.footer-area .rew span {
+    transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+.footer-area .ima a:hover img,
+.footer-area .ima a:focus-visible img {
+    transform: scale(1.04) rotate(-2deg);
+}
+.footer-area .ui a:hover span,
+.footer-area .ui a:focus-visible span,
+.footer-area .rew:hover span {
+    background-color: #FFF4DF;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(82, 43, 20, 0.18);
+}
+

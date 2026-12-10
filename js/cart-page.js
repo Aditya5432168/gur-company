@@ -17,7 +17,7 @@
         const baseUrl = path.startsWith("/storage/") ? apiUrl : document.baseURI;
         const resolvedUrl = new URL(path, baseUrl);
 
-        if (resolvedUrl.protocol !== "http:" && resolvedUrl.protocol !== "https:") {
+        if (!["http:", "https:", "file:"].includes(resolvedUrl.protocol)) {
             throw new Error("This cart item has an invalid image URL.");
         }
 
@@ -36,11 +36,11 @@
         return button;
     }
 
-    function renderCart() {
+    async function renderCart() {
         cartStatus.textContent = "";
 
         try {
-            const items = window.GurCart.getItems();
+            const items = await window.GurCart.getItems();
             const totalItems = items.reduce((total, item) => total + item.quantity, 0);
             const totalPrice = items.reduce((total, item) => total + item.price * item.quantity, 0);
 
@@ -99,12 +99,12 @@
             console.error("Could not display the saved cart.", error);
             cartEmpty.hidden = true;
             cartContent.hidden = true;
-            clearCartButton.hidden = false;
-            cartStatus.textContent = `${error.message} Use “Clear cart” to reset it.`;
+            clearCartButton.hidden = true;
+            cartStatus.textContent = error.message || "Could not load your cart. Please try again.";
         }
     }
 
-    cartItems.addEventListener("click", event => {
+    cartItems.addEventListener("click", async event => {
         const button = event.target.closest("button[data-cart-action]");
 
         if (!button) {
@@ -113,35 +113,40 @@
 
         const productId = Number(button.dataset.productId);
 
+        button.disabled = true;
+
         try {
             if (button.dataset.cartAction === "increase") {
-                window.GurCart.changeQuantity(productId, 1);
+                await window.GurCart.changeQuantity(productId, 1);
             } else if (button.dataset.cartAction === "decrease") {
-                window.GurCart.changeQuantity(productId, -1);
+                await window.GurCart.changeQuantity(productId, -1);
             } else if (button.dataset.cartAction === "remove") {
-                window.GurCart.remove(productId);
+                await window.GurCart.remove(productId);
             }
-
-            renderCart();
         } catch (error) {
             console.error("Could not update the cart.", error);
-            cartStatus.textContent = error.message;
+            cartStatus.textContent = error.message || "Could not update the cart. Please try again.";
+        } finally {
+            button.disabled = false;
         }
     });
 
-    clearCartButton.addEventListener("click", () => {
+    clearCartButton.addEventListener("click", async () => {
+        clearCartButton.disabled = true;
+
         try {
-            window.GurCart.clear();
-            renderCart();
+            await window.GurCart.clear();
         } catch (error) {
             console.error("Could not clear the cart.", error);
-            cartStatus.textContent = error.message;
+            cartStatus.textContent = error.message || "Could not clear the cart. Please try again.";
+        } finally {
+            clearCartButton.disabled = false;
         }
     });
 
     window.addEventListener("gur-cart-updated", renderCart);
     window.addEventListener("storage", event => {
-        if (event.key === "gur-company-cart") {
+        if (event.key === "gur-company-cart" || event.key === "gur-company-cart-token") {
             renderCart();
         }
     });

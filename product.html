@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Product - The Gur Company</title>
+    <link rel="stylesheet" href="css/checkout.css">
+    <link rel="stylesheet" href="css/product-detail.css">
+</head>
+<body>
+    <header class="checkout-header">
+        <a class="checkout-brand" href="index.html">
+            <img src="image/The Gur Company Round Sticker Transparent 2.svg" alt="The Gur Company home">
+        </a>
+        <span class="secure-label">Our Collection</span>
+        <a class="back-to-cart" href="our collection.html">Back to collection</a>
+    </header>
+
+    <main class="product-main">
+        <nav class="product-breadcrumb" aria-label="Breadcrumb">
+            <a href="our collection.html">Our Collection</a>
+            <span aria-hidden="true">/</span>
+            <span id="breadcrumbProduct">Product</span>
+        </nav>
+
+        <p id="productStatus" class="product-status" role="status" aria-live="polite">
+            Loading product...
+        </p>
+
+        <section class="product-detail" id="productView" hidden>
+            <div class="product-image-wrap">
+                <img id="productImage" alt="">
+            </div>
+            <div class="product-information">
+                <p class="product-eyebrow">THE GUR COMPANY</p>
+                <h1 id="productName"></h1>
+                <p class="product-price" id="productPrice"></p>
+                <p class="product-description" id="productDescription"></p>
+
+                <div class="product-quantity">
+                    <label for="productQuantity">Quantity</label>
+                    <input id="productQuantity" type="number" min="1" max="99" step="1" value="1">
+                </div>
+
+                <div class="product-actions">
+                    <button class="product-add-button" id="addProductButton" type="button">Add to Cart</button>
+                    <button class="product-wishlist-button" id="wishlistToggle" type="button" aria-pressed="false">
+                        ♡ Wishlist
+                    </button>
+                </div>
+                <p class="product-status" id="cartAddStatus" role="status" aria-live="polite"></p>
+                <p class="product-status" id="wishlistStatus" role="status" aria-live="polite"></p>
+                <a class="product-cart-link" id="viewCartLink" href="cart.html" hidden>View cart</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/fallback-products.js"></script>
+    <script src="js/cart-store.js"></script>
+    <script src="js/api-config.js"></script>
+    <script src="js/wishlist-store.js"></script>
+    <script src="js/account-session.js"></script>
+    <script src="js/product-detail.js"></script>
+</body>
+</html>

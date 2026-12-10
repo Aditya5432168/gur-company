@@ -73,7 +73,7 @@
                         <div class="inf">
                             <h2>My Wishlist</h2>
                             <p>Save the goodness you love,and come back for it anytime.</p>
-                            <button class="narmi">shop now</button>
+                            <a class="narmi" href="our collection.html">shop now</a>
                         </div>
                     </div>
                     <div class="ql col-md-2">
@@ -95,58 +95,14 @@
     <div class="section-1">
         <div class="container">
             <div class="wl row align-item-center">
-                <div class="pasq col-md-3">
-                    <div class="ow">
-                        <img src="image/w gur 11.png" alt="#">
-                    </div>
-                    <div class="wu">
-                        <h5>Pure Jaggery Block</h5>
-                        <h6>₹120</h6>
-                    </div>
-                    <button>
-                    <div class="hq">
-                        <div class="gaga">
-                            <span><i class="fa-solid fa-cart-shopping"></i></span>
-                        </div>
-                        <div class="cart">
-                            <span>Add to cart</span>
-                        </div>
-                    </div>
-                    </button>
-                    <div class="jh">
-                        <span><i class="fa-solid fa-heart"></i></span>
-                    </div>
-                </div>
-
-                <div class="pasq col-md-3">
-                    <div class="ow">
-                        <img src="image/wl powder.png" alt="#">
-                    </div>
-                    <div class="wu">
-                        <h5>Jaggery Powder</h5>
-                        <h6>₹150</h6>
-                    </div>
-                    <button>
-                    <div class="hq">
-                        <div class="gaga">
-                            <span><i class="fa-solid fa-cart-shopping"></i></span>
-                        </div>
-                        <div class="cart">
-                            <span>Add to cart</span>
-                        </div>
-                    </div>
-                    </button>
-                    <div class="jh">
-                        <span><i class="fa-solid fa-heart"></i></span>
-                    </div>
-                </div>
-
-                <div class="bg col-md-6">
+                <p class="wishlist-status" id="wishlistStatus" role="status" aria-live="polite"></p>
+                <div class="wishlist-items" id="wishlistItems"></div>
+                <div class="bg col-md-8 mx-auto" id="wishlistEmpty">
                     <div class="sf">
                         <span><i class="fa-regular fa-heart"></i></span>
                         <h4>Your Wishlist is Empty!</h4>
                         <p>Explore our healthy and natural products and add your favorites.</p>
-                        <button class="Start Shopping">Start Shopping</button>
+                        <a class="wishlist-shop-link" href="our collection.html">Start Shopping</a>
                     </div>
                 </div>
             </div>
@@ -254,5 +210,10 @@
         <div class="Done">
             <p>© 2024 The Gur Company. All rights reserved.</p>
         </div>
+    <script src="js/cart-store.js"></script>
+    <script src="js/api-config.js"></script>
+    <script src="js/wishlist-store.js"></script>
+    <script src="js/wishlist-page.js"></script>
+    <script src="js/account-session.js"></script>
 </body>
 </html>

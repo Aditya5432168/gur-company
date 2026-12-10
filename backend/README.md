@@ -77,7 +77,7 @@ In a second terminal, open the project root (the folder containing `our collecti
 
 Sign in to the dashboard with `ADMIN_EMAIL` and `ADMIN_PASSWORD` from `backend/.env`. Add, edit, hide, or delete products there; active product changes appear on the collection page after refresh.
 
-Products added from the collection page are saved in that browser's local storage. The cart page supports quantity changes and removal. Checkout saves Cash on Delivery orders to MySQL; Stripe payments use Stripe's hosted checkout page and are confirmed by a signed webhook. The server recalculates prices from MySQL rather than trusting cart prices from the browser. Shipping charges, taxes, and order fulfillment are not configured.
+Products added from the collection page are saved in a MySQL cart associated with a browser-specific token. The cart page loads the saved products from the API and supports quantity changes and removal. Customer sign-up, login, current-account lookup, and logout use the `/api/auth` endpoints. Passwords are hashed by Laravel, and the browser holds a short-lived access token in session storage; only its hash is stored by the backend. Run `php artisan migrate --seed` to create the account-token table. Checkout saves Cash on Delivery orders to MySQL; Stripe payments use Stripe's hosted checkout page and are confirmed by a signed webhook. The server recalculates prices from MySQL rather than trusting cart prices from the browser. Shipping charges, taxes, and order fulfillment are not configured.
 
 ## 5. Enable Stripe payments
 

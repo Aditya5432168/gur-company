@@ -39,4 +39,38 @@ class ProductCatalogTest extends TestCase
                 ],
             ]);
     }
+
+    public function test_product_detail_api_returns_active_product_details(): void
+    {
+        $product = Product::create([
+            'name' => 'Organic Jaggery',
+            'description' => 'Pure jaggery for everyday cooking.',
+            'price' => '249.00',
+            'image' => 'image/org-1.jpg',
+            'is_active' => true,
+        ]);
+
+        $this->getJson("/api/products/{$product->id}")
+            ->assertOk()
+            ->assertExactJson([
+                'id' => $product->id,
+                'name' => 'Organic Jaggery',
+                'description' => 'Pure jaggery for everyday cooking.',
+                'price' => '249.00',
+                'image' => 'image/org-1.jpg',
+            ]);
+    }
+
+    public function test_product_detail_api_does_not_expose_inactive_products(): void
+    {
+        $product = Product::create([
+            'name' => 'Hidden jaggery',
+            'price' => 199,
+            'image' => 'image/org-1.jpg',
+            'is_active' => false,
+        ]);
+
+        $this->getJson("/api/products/{$product->id}")
+            ->assertNotFound();
+    }
 }

@@ -198,6 +198,26 @@ button.shop:active {
     width: 100%;
     border-radius: 30px;
 }
+.product-detail-link {
+    display: inline-block;
+    color: inherit;
+    text-decoration: none;
+}
+.ax .product-detail-link {
+    display: block;
+}
+.ax .product-detail-link img {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.ax .product-detail-link:hover img,
+.ax .product-detail-link:focus-visible img {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(82, 43, 20, 0.2);
+}
+.da .product-detail-link:hover,
+.da .product-detail-link:focus-visible {
+    color: #AE683C;
+}
 .section-1 {
     padding: 100px 0px;
     background-image: url(../image/Section\ 2.png);
@@ -236,12 +256,14 @@ button.shop:active {
     color: #7c3c1a;
 }
 .da span {
+    display: block;
     font-size: 24px;
     font-weight: 700;
     line-height: 28px;
     color: #AE683C;
 }
-button.shope {
+button.shope,
+button.wishlist-toggle {
     border-radius: 50px;
     padding: 20px 25px;
     border: none;
@@ -257,17 +279,26 @@ button.shope {
     transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 button.shope:hover,
-button.shope:focus-visible {
+button.shope:focus-visible,
+button.wishlist-toggle:hover,
+button.wishlist-toggle:focus-visible {
     background-color: #7C3C1A;
     color: #FFF4DF;
     transform: translateY(-3px);
     box-shadow: 0 10px 22px rgba(82, 43, 20, 0.22);
 }
-button.shope:active {
+button.shope:active,
+button.wishlist-toggle:active {
     transform: translateY(0);
     box-shadow: 0 4px 10px rgba(82, 43, 20, 0.18);
 }
+.wishlist-toggle {
+    margin: 20px 8px 0;
+}
 .da {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     margin-top: 25px;
 }
 .mas.row.align-item-center {
@@ -473,6 +504,36 @@ button.shope:active {
     background-color: #FFF4DF;
     background-repeat: no-repeat;
     padding: 10px;
+}
+
+.footer-area a {
+    transition: color 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
+}
+.footer-area .ok a {
+    display: inline-block;
+}
+.footer-area .ok a:hover,
+.footer-area .ok a:focus-visible {
+    color: #FFF4DF;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transform: translateX(4px);
+}
+.footer-area .ima img,
+.footer-area .ui span,
+.footer-area .rew span {
+    transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+.footer-area .ima a:hover img,
+.footer-area .ima a:focus-visible img {
+    transform: scale(1.04) rotate(-2deg);
+}
+.footer-area .ui a:hover span,
+.footer-area .ui a:focus-visible span,
+.footer-area .rew:hover span {
+    background-color: #FFF4DF;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(82, 43, 20, 0.18);
 }
 
 button {

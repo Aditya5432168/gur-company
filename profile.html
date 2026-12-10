@@ -83,48 +83,62 @@
                         <i class="fa-regular fa-user"></i>
                     </div>
                     <h6>THE GUR COMPANY</h6>
-                    <h1>Create your<br>account.</h1>
-                    <p>Save your details and keep your favourites close.</p>
+                    <h1 id="accountHeading">Create your<br>account.</h1>
+                    <p id="accountDescription">Save your details and keep your favourites close.</p>
                 </div>
 
-                <form class="signup-form" id="signupForm" novalidate>
-                    <div class="form-field">
-                        <label for="fullName">Full name</label>
-                        <input id="fullName" name="fullName" type="text" placeholder="Your name" autocomplete="name">
-                    </div>
-
-                    <div class="form-field">
-                        <label for="email">Email address</label>
-                        <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email">
-                    </div>
-
-                    <div class="form-field">
-                        <label for="password">Password</label>
-                        <div class="password-input">
-                            <i class="fa-solid fa-lock"></i>
-                            <input id="password" name="password" type="password" placeholder="At least 8 characters"
-                                minlength="8" autocomplete="new-password">
+                <div class="account-form-panel">
+                    <form class="signup-form" id="signupForm">
+                        <div class="form-field" id="fullNameField">
+                            <label for="fullName">Full name</label>
+                            <input id="fullName" name="name" type="text" placeholder="Your name"
+                                autocomplete="name" required>
                         </div>
-                    </div>
 
-                    <div class="form-field">
-                        <label for="confirmPassword">Confirm password</label>
-                        <div class="password-input">
-                            <i class="fa-solid fa-lock"></i>
-                            <input id="confirmPassword" name="confirmPassword" type="password"
-                                placeholder="Enter your password again" autocomplete="new-password">
+                        <div class="form-field">
+                            <label for="email">Email address</label>
+                            <input id="email" name="email" type="email" placeholder="you@example.com"
+                                autocomplete="email" required>
                         </div>
-                    </div>
 
-                    <p class="demo-note">Demo only: passwords are not saved or verified. Your profile details stay in this browser.</p>
+                        <div class="form-field">
+                            <label for="password">Password</label>
+                            <div class="password-input">
+                                <i class="fa-solid fa-lock"></i>
+                                <input id="password" name="password" type="password" placeholder="8 to 72 characters"
+                                    minlength="8" maxlength="72" autocomplete="new-password" required>
+                            </div>
+                        </div>
 
-                    <button class="signup-button" type="submit">
-                        Sign up
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </button>
+                        <div class="form-field" id="confirmPasswordField">
+                            <label for="confirmPassword">Confirm password</label>
+                            <div class="password-input">
+                                <i class="fa-solid fa-lock"></i>
+                                <input id="confirmPassword" name="password_confirmation" type="password"
+                                    placeholder="Enter your password again" autocomplete="new-password" required>
+                            </div>
+                        </div>
 
-                    <p class="login-note">Already have a profile? <a href="#">Log In</a></p>
-                </form>
+                        <p class="demo-note" id="authStatus" role="status" aria-live="polite"></p>
+
+                        <button class="signup-button" id="authSubmit" type="submit">
+                            Sign up
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+
+                        <p class="login-note" id="authModeNote">Already have a profile?
+                            <button class="auth-mode-toggle" id="authModeToggle" type="button">Log In</button>
+                        </p>
+                    </form>
+
+                    <section class="profile-signed-in" id="profileSignedIn" hidden aria-live="polite">
+                        <p>You are signed in as</p>
+                        <h2 id="signedInName"></h2>
+                        <p id="signedInEmail"></p>
+                        <button class="signup-button" id="logoutButton" type="button">Log out</button>
+                        <p class="demo-note" id="logoutStatus" role="status"></p>
+                    </section>
+                </div>
             </div>
         </div>
     </main>
@@ -233,6 +247,8 @@
             <p>© 2024 The Gur Company. All rights reserved.</p>
         </div>
 
-    
+    <script src="js/api-config.js"></script>
+    <script src="js/account-session.js"></script>
+    <script src="js/profile.js"></script>
 </body>
 </html>

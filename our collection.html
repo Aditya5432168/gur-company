@@ -97,35 +97,20 @@
                     <h2>Our Signature Collection</h2>
                 </div>
                 <p id="productCatalogStatus" role="status" aria-live="polite">Loading products...</p>
+                <p id="wishlistActionStatus" role="status" aria-live="polite"></p>
                 <div class="mas row align-item-center" id="productCatalog"></div>
+                <script src="js/fallback-products.js"></script>
                 <script src="js/cart-store.js"></script>
                 <script src="js/api-config.js"></script>
+                <script src="js/wishlist-store.js"></script>
                 <script>
                     const productsApiUrl = `${window.GurApi.baseUrl}/products`;
                     const productCatalog = document.getElementById("productCatalog");
                     const productCatalogStatus = document.getElementById("productCatalogStatus");
-                    const fallbackProducts = [
-                        {
-                            id: "organic-tattva",
-                            name: "Organic Tattva",
-                            price: 199,
-                            image: "image/org-1.jpg"
-                        },
-                        {
-                            id: "house-of-veda",
-                            name: "House Of Veda",
-                            price: 249,
-                            image: "image/org-2.jpg"
-                        },
-                        {
-                            id: "organic-india",
-                            name: "Organic India",
-                            price: 299,
-                            image: "image/org-3.jpg"
-                        }
-                    ];
+                    const wishlistActionStatus = document.getElementById("wishlistActionStatus");
+                    const fallbackProducts = window.GurFallbackProducts;
 
-                    function renderProducts(products) {
+                    function renderProducts(products, canAddToCart) {
                         productCatalog.replaceChildren();
 
                         products.forEach(product => {
@@ -140,7 +125,13 @@
                                     : new URL(product.image, document.baseURI).href;
                                 image.alt = product.name;
                                 image.loading = "lazy";
-                                imageWrap.append(image);
+                                const detailUrl = `product.html?id=${encodeURIComponent(product.id)}`;
+                                const imageLink = document.createElement("a");
+                                imageLink.className = "product-detail-link";
+                                imageLink.href = detailUrl;
+                                imageLink.setAttribute("aria-label", `View ${product.name} details`);
+                                imageLink.append(image);
+                                imageWrap.append(imageLink);
 
                                 const details = document.createElement("div");
                                 details.className = "da";
@@ -148,15 +139,26 @@
                                 name.textContent = product.name;
                                 const price = document.createElement("span");
                                 price.textContent = `₹${Number(product.price).toFixed(0)}`;
-                                details.append(name, price);
+                                const nameLink = document.createElement("a");
+                                nameLink.className = "product-detail-link";
+                                nameLink.href = detailUrl;
+                                nameLink.append(name);
+                                details.append(nameLink);
+                                details.append(price);
 
                                 const addButton = document.createElement("button");
                                 addButton.className = "shope";
                                 addButton.type = "button";
                                 addButton.textContent = "Add to Cart";
-                                addButton.addEventListener("click", () => {
+                                addButton.disabled = !canAddToCart;
+                                addButton.title = canAddToCart
+                                    ? "Add this product to your cart"
+                                    : "Reconnect to the store to add this product";
+                                addButton.addEventListener("click", async () => {
+                                    addButton.disabled = true;
+                                    addButton.textContent = "Adding...";
                                     try {
-                                        window.GurCart.add({
+                                        await window.GurCart.add({
                                             id: product.id,
                                             name: product.name,
                                             price: Number(product.price),
@@ -165,15 +167,47 @@
                                         addButton.textContent = "Added to Cart";
                                         window.setTimeout(() => {
                                             addButton.textContent = "Add to Cart";
+                                            addButton.disabled = false;
                                         }, 1200);
                                     } catch (error) {
                                         console.error("Could not add this product to the cart.", error);
                                         productCatalogStatus.textContent =
-                                            "Could not add this product to the cart. Please try again.";
+                                            error.message || "Could not add this product to the cart. Please try again.";
+                                        addButton.textContent = "Add to Cart";
+                                        addButton.disabled = false;
                                     }
                                 });
 
-                                card.append(imageWrap, details, addButton);
+                                const wishlistButton = document.createElement("button");
+                                wishlistButton.className = "wishlist-toggle";
+                                wishlistButton.type = "button";
+                                wishlistButton.dataset.productId = String(product.id);
+
+                                const updateWishlistButton = () => {
+                                    const saved = window.GurWishlist.has(product.id);
+                                    wishlistButton.textContent = saved ? "♥ Saved" : "♡ Wishlist";
+                                    wishlistButton.setAttribute("aria-pressed", String(saved));
+                                };
+
+                                wishlistButton.addEventListener("click", () => {
+                                    try {
+                                        if (window.GurWishlist.has(product.id)) {
+                                            window.GurWishlist.remove(product.id);
+                                            wishlistActionStatus.textContent = `${product.name} removed from your wishlist.`;
+                                        } else {
+                                            window.GurWishlist.add(product);
+                                            wishlistActionStatus.textContent = `${product.name} added to your wishlist.`;
+                                        }
+                                    } catch (error) {
+                                        console.error("Could not update the wishlist.", error);
+                                        wishlistActionStatus.textContent =
+                                            error.message || "Could not update your wishlist. Please try again.";
+                                    }
+                                });
+                                window.addEventListener("gur-wishlist-updated", updateWishlistButton);
+                                updateWishlistButton();
+
+                                card.append(imageWrap, details, addButton, wishlistButton);
                                 productCatalog.append(card);
                         });
                     }
@@ -195,13 +229,13 @@
                                 return;
                             }
 
-                            renderProducts(products);
+                            renderProducts(products, true);
                             productCatalogStatus.textContent = "";
                         } catch (error) {
                             console.error("Could not load products from the Laravel API.", error);
-                            renderProducts(fallbackProducts);
+                            renderProducts(fallbackProducts, true);
                             productCatalogStatus.textContent =
-                                "Showing available collection products.";
+                                "Showing available products. Your cart is saved on this device.";
                         }
                     }
 
@@ -410,5 +444,6 @@
     </section>
     
 
+    <script src="js/account-session.js"></script>
 </body>
 </html>

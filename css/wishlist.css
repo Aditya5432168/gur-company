@@ -162,7 +162,9 @@ body {
 .pla {
     text-align: center;
 }
-button.narmi {
+.narmi,
+.wishlist-shop-link {
+    display: inline-block;
     border-radius: 50px;
     padding: 20px 25px;
     border: none;
@@ -174,6 +176,17 @@ button.narmi {
     color: #f2f2f2;
     background-color: #AE683C;
     margin-top: 25px;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.narmi:hover,
+.wishlist-shop-link:hover,
+.narmi:focus-visible,
+.wishlist-shop-link:focus-visible {
+    background-color: #7c3c1a;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(82, 43, 20, 0.18);
 }
 
 
@@ -256,6 +269,82 @@ button {
     background-color: #fff;
     padding: 37px;
     border-radius: 20px;
+}
+.wishlist-status {
+    grid-column: 1 / -1;
+    color: #7c3c1a;
+}
+.wishlist-items {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+}
+.wishlist-card {
+    position: relative;
+    min-width: 0;
+    padding: 20px;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 10px 24px rgba(67, 41, 23, 0.08);
+    text-align: center;
+}
+.wishlist-card-detail {
+    color: inherit;
+    text-decoration: none;
+}
+.wishlist-card-detail:hover,
+.wishlist-card-detail:focus-visible {
+    color: #ae683c;
+}
+.wishlist-card-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 14px;
+    object-fit: cover;
+}
+.wishlist-card-name {
+    margin: 14px 0 0;
+    color: #7c3c1a;
+    font-size: 22px;
+    font-weight: 650;
+}
+.wishlist-card-price {
+    margin: 10px 0;
+    color: #ae683c;
+    font-size: 20px;
+    font-weight: 700;
+}
+.wishlist-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+.wishlist-card-actions button {
+    margin-top: 8px;
+    padding: 13px 15px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.wishlist-card-actions button:hover,
+.wishlist-card-actions button:focus-visible {
+    background-color: #7c3c1a;
+    transform: translateY(-2px);
+}
+.wishlist-card-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+@media (max-width: 900px) {
+    .wishlist-items {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 575px) {
+    .wishlist-items {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
 }
 .jh {
     position: absolute;
@@ -411,4 +500,34 @@ button:not(:disabled):focus-visible {
     filter: brightness(0.92);
     transform: translateY(-2px);
     box-shadow: 0 8px 18px rgba(82, 43, 20, 0.18);
+}
+
+.footer-area a {
+    transition: color 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
+}
+.footer-area .ok a {
+    display: inline-block;
+}
+.footer-area .ok a:hover,
+.footer-area .ok a:focus-visible {
+    color: #FFF4DF;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transform: translateX(4px);
+}
+.footer-area .ima img,
+.footer-area .ui span,
+.footer-area .rew span {
+    transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+.footer-area .ima a:hover img,
+.footer-area .ima a:focus-visible img {
+    transform: scale(1.04) rotate(-2deg);
+}
+.footer-area .ui a:hover span,
+.footer-area .ui a:focus-visible span,
+.footer-area .rew:hover span {
+    background-color: #FFF4DF;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(82, 43, 20, 0.18);
 }

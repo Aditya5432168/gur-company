@@ -33,7 +33,12 @@
         if (order.payment_status === "paid") {
             title.textContent = "Payment received";
             result.textContent = "Your Stripe payment is confirmed. Thank you for your order.";
-            window.GurCart.clear();
+            try {
+                await window.GurCart.clear();
+            } catch (error) {
+                console.error("Could not clear the confirmed order from the cart.", error);
+                result.textContent += " Your cart could not be cleared automatically; please clear it before ordering again.";
+            }
             return;
         }
 
